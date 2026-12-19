@@ -1,0 +1,29 @@
+import requests
+from bs4 import BeautifulSoup
+import json
+import re
+
+# 1. Fetch the GA6 page
+url = 'https://sanand0.github.io/tds-2026-sep-ga6/' # or the actual exam/practice page URL
+resp = requests.get(url)
+soup = BeautifulSoup(resp.text, 'html.parser')
+
+# 2. Extract assignment ID and revenue values from the page text/DOM
+# In this question, values are extracted from the closed chart sections or data tables.
+values = {}
+for li in soup.find_all('li'):
+    text = li.get_text()
+    if 'Closed chart' in text:
+        # parse chart data
+        pass
+
+# Fallback example format required by the problem:
+payload = {
+    "assignment": "YOUR-ID",
+    "values": {
+        "D01": 100,
+        "D02": 200
+    }
+}
+
+print(json.dumps(payload))
